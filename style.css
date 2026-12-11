@@ -1,0 +1,47 @@
+/* 1. Colours */
+:root {
+  --green: #1f5c45;
+  --leaf: #dcebdd;
+  --text: #1c2521;
+  --white: #ffffff;
+}
+
+/* 2. Base */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: "Segoe UI", Arial, sans-serif; line-height: 1.6; color: var(--text); background: var(--white); }
+h1, h2, h3 { font-family: Georgia, serif; line-height: 1.2; }
+h1 { font-size: clamp(2rem, 5vw, 3.25rem); }
+h2 { margin-bottom: 1rem; }
+a { color: inherit; }
+.wrap { width: min(1100px, 90%); margin: 0 auto; }
+
+/* 3. Header */
+.site-header { display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 0; }
+.logo { font-weight: bold; font-size: 1.25rem; color: var(--green); text-decoration: none; }
+nav ul { display: flex; gap: 1.5rem; list-style: none; }
+nav a { text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+
+/* 4. Hero */
+.hero { display: grid; grid-template-columns: 3fr 2fr; gap: 2rem; align-items: center; padding: 3rem 0; }
+.hero p { margin: 1rem 0 1.5rem; }
+.button { display: inline-block; background: var(--green); color: var(--white); padding: .75rem 1.5rem; border-radius: 6px; text-decoration: none; }
+.cup { width: 100%; max-width: 280px; aspect-ratio: 1; justify-self: center; border-radius: 50%; background: radial-gradient(circle, #6b4226 0 45%, var(--white) 46% 55%, var(--leaf) 56%); }
+
+/* 5. Sections */
+section:not(.hero) { padding: 2.5rem 0; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.cards article { background: var(--leaf); padding: 1.5rem; border-radius: 8px; }
+
+/* 6. Footer */
+footer { background: var(--green); color: var(--white); padding: 2rem 0; margin-top: 2rem; }
+
+/* 7. Responsive */
+@media (max-width: 768px) {
+  .hero, .cards { grid-template-columns: 1fr; }
+  .hero { text-align: center; }
+}
+@media (max-width: 480px) {
+  .site-header { flex-direction: column; gap: .75rem; }
+}
